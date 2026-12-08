@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHANHDANGDEVII | Đài giải trí</title>
+  <meta name="description" content="KHANHDANGDEVII — trang giải trí của Võ Khánh Đăng.">
+  <meta name="theme-color" content="#0f1720">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="rail">
+    <a href="#top" class="logo"><img src="favicon.svg" alt="" width="40" height="40"><span>KHANHDANGDEVII</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav" aria-label="Chính">
+      <a href="#top"><b>00</b>Trang chủ</a>
+      <a href="#channels"><b>01</b>Các kênh</a>
+      <a href="#game"><b>02</b>Trò chơi</a>
+      <a href="#about"><b>03</b>Giới thiệu</a>
+      <a href="#faq"><b>04</b>Hỏi đáp</a>
+      <a href="#contact"><b>05</b>Liên hệ</a>
+    </nav>
+    <p class="rail__foot"><i></i>Giải trí · Việt Nam</p>
+  </header>
+
+  <div class="page" id="top">
+    <main>
+      <section class="hero wrap">
+        <div class="hero__head">
+          <p class="eyebrow">Đài giải trí KHANHDANGDEVII</p>
+          <h1>Bật TV lên,<br><em>xả hơi</em> thôi.</h1>
+          <p class="hero__sub">Bốn kênh, một trò chơi và không cần đăng ký. Chọn kênh hợp với tâm trạng của bạn lúc này.</p>
+        </div>
+
+        <div class="tv">
+          <div class="tv__screen" id="screen" data-channel="0">
+            <div class="scene" aria-live="polite">
+              <span class="scene__tag" id="tv-tag">CH 01</span>
+              <span class="scene__icon" id="tv-icon" aria-hidden="true">🎬</span>
+              <p class="scene__title" id="tv-title">Phim ảnh</p>
+              <p class="scene__text" id="tv-text">Tắt bớt đèn, chọn một bộ phim để dành đã lâu.</p>
+            </div>
+            <div class="bars" aria-hidden="true"></div>
+            <canvas id="noise" width="160" height="100" aria-hidden="true"></canvas>
+          </div>
+          <div class="tv__panel">
+            <div class="tv__keys" role="group" aria-label="Chọn kênh">
+              <button data-ch="0" aria-pressed="true">1<small>Phim</small></button>
+              <button data-ch="1" aria-pressed="false">2<small>Nhạc</small></button>
+              <button data-ch="2" aria-pressed="false">3<small>Game</small></button>
+              <button data-ch="3" aria-pressed="false">4<small>Hài</small></button>
+            </div>
+            <button class="tv__idea" id="idea">Gợi ý khác ↻</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="channels">
+        <p class="eyebrow">Các kênh</p>
+        <h2>Hôm nay xem gì?</h2>
+        <ol class="guide">
+          <li style="--c:#ff6b4a"><span class="guide__no">01</span><h3>Phim ảnh</h3><p>Những thước phim cho buổi tối thảnh thơi: trailer, cảm nhận và danh sách muốn xem.</p><button data-ch="0">Mở kênh</button></li>
+          <li style="--c:#ffc857"><span class="guide__no">02</span><h3>Âm nhạc</h3><p>Giai điệu để nạp lại năng lượng, từ nhẹ nhàng tới sôi động.</p><button data-ch="1">Mở kênh</button></li>
+          <li style="--c:#4fd1c5"><span class="guide__no">03</span><h3>Game</h3><p>Những thử thách nhỏ để rèn phản xạ và phá kỷ lục của chính mình.</p><button data-ch="2">Mở kênh</button></li>
+          <li style="--c:#b794f6"><span class="guide__no">04</span><h3>Hài hước</h3><p>Chút tiếng cười cho một ngày bớt căng thẳng.</p><button data-ch="3">Mở kênh</button></li>
+        </ol>
+      </section>
+
+      <section class="section wrap" id="game">
+        <p class="eyebrow">Trò chơi</p>
+        <h2>Rắn săn mồi</h2>
+        <div class="console">
+          <div class="console__screen">
+            <canvas id="snake" width="340" height="340" role="img" aria-label="Sân chơi rắn săn mồi"></canvas>
+          </div>
+          <div class="console__side">
+            <dl class="score">
+              <div><dt>Điểm</dt><dd id="points">0</dd></div>
+              <div><dt>Kỷ lục</dt><dd id="best">0</dd></div>
+            </dl>
+            <p class="status" id="status" aria-live="polite">Bấm “Bắt đầu” rồi điều khiển bằng phím mũi tên, WASD, vuốt hoặc các nút dưới đây.</p>
+            <div class="dpad" role="group" aria-label="Điều hướng">
+              <button data-dir="up" aria-label="Lên">▲</button>
+              <button data-dir="left" aria-label="Trái">◀</button>
+              <button data-dir="right" aria-label="Phải">▶</button>
+              <button data-dir="down" aria-label="Xuống">▼</button>
+            </div>
+            <button class="btn" id="start">Bắt đầu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="about">
+        <p class="eyebrow">Giới thiệu</p>
+        <div class="credits">
+          <p class="credits__label">Một trang của</p>
+          <h2>VÕ KHÁNH ĐĂNG</h2>
+          <p class="credits__text">Chào bạn! Mình làm KHANHDANGDEVII để bạn có một chỗ ghé qua lúc cần nghỉ tay: đổi vài kênh, chơi một ván rồi quay lại công việc với tâm trạng tốt hơn.</p>
+          <dl>
+            <div><dt>Trang</dt><dd>KHANHDANGDEVII</dd></div>
+            <div><dt>Nội dung</dt><dd>Giải trí</dd></div>
+            <div><dt>Nơi thực hiện</dt><dd>Cam Lộ, Việt Nam</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section wrap faq" id="faq">
+        <div>
+          <p class="eyebrow">Hỏi đáp</p>
+          <h2>Trước khi bấm nút</h2>
+        </div>
+        <div>
+          <details open><summary>KHANHDANGDEVII là gì?</summary><p>Là trang giải trí của Võ Khánh Đăng.</p></details>
+          <details><summary>Có cần đăng ký tài khoản không?</summary><p>Không. TV chuyển kênh và trò chơi mở là dùng được ngay.</p></details>
+          <details><summary>Chơi trên điện thoại được không?</summary><p>Được. Bạn vuốt trên sân chơi hoặc bấm các nút mũi tên.</p></details>
+          <details><summary>Kỷ lục được lưu ở đâu?</summary><p>Chỉ lưu trong trình duyệt trên thiết bị của bạn.</p></details>
+        </div>
+      </section>
+
+      <section class="section wrap" id="contact">
+        <p class="eyebrow">Liên hệ</p>
+        <h2>Nhắn tin cho đài</h2>
+        <div class="contact">
+          <dl class="info">
+            <dt>Người phụ trách</dt><dd>VÕ KHÁNH ĐĂNG</dd>
+            <dt>Email</dt><dd><a href="mailto:maingoclinh324@gmail.com">maingoclinh324@gmail.com</a><button class="copy" data-copy="maingoclinh324@gmail.com">Sao chép</button></dd>
+            <dt>Địa chỉ</dt><dd>Mai Lộc 2, Cam Chính, Cam Lộ - 520000, Việt Nam (VN)</dd>
+          </dl>
+          <form id="contact-form">
+            <label>Tên của bạn<input name="name" required autocomplete="name"></label>
+            <label>Tiêu đề<input name="subject" required></label>
+            <label>Lời nhắn<textarea name="message" rows="4" required></textarea></label>
+            <button class="btn" type="submit">Soạn email</button>
+            <p class="note">Nút này mở ứng dụng email trên máy bạn để gửi đi.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <address>
+        <strong>KHANHDANGDEVII</strong><br>
+        VÕ KHÁNH ĐĂNG<br>
+        Mai Lộc 2, Cam Chính, Cam Lộ - 520000, Việt Nam (VN)<br>
+        <a href="mailto:maingoclinh324@gmail.com">maingoclinh324@gmail.com</a>
+      </address>
+      <nav aria-label="Pháp lý">
+        <a href="privacy.html">Chính sách bảo mật</a>
+        <a href="terms.html">Điều khoản sử dụng</a>
+        <a href="#top">Lên đầu trang ↑</a>
+      </nav>
+      <p class="footer__copy">© <span id="year">2026</span> KHANHDANGDEVII</p>
+    </footer>
+  </div>
+</body>
+</html>
